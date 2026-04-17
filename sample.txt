@@ -1,0 +1,69 @@
+Q1. A retail company drops a 200 GB CSV file into a Cloud Storage bucket every night at 2 AM. They want the data available in BigQuery by 3 AM for analysts to query. Which approach is most cost-effective?
+
+A) Stream the file row-by-row using the Storage Write API
+B) Use a BigQuery batch load job triggered by Cloud Storage object notification
+C) Run a Dataproc Spark job to load the data
+D) Use Datastream to replicate the file into BigQuery
+
+Q2. An IoT platform receives 50,000 sensor readings per second and needs to write them into BigQuery with under-one-minute latency for a live dashboard. Which pipeline is appropriate?
+
+A) Sensors → Cloud Storage → BigQuery batch load every 5 minutes
+B) Sensors → Pub/Sub → Dataflow streaming pipeline → BigQuery (Storage Write API)
+C) Sensors → Cloud SQL → BigQuery federated query
+D) Sensors → Dataproc → BigQuery
+
+Q3. A company currently runs nightly PySpark jobs on an on-prem Hadoop cluster. They want to move to GCP with minimal code changes. Which service should they choose?
+
+A) Dataflow
+B) Dataproc
+C) BigQuery scheduled queries
+D) Cloud Composer
+
+Q4. You need to transform Pub/Sub messages (enrich them with a lookup and filter out invalid ones) before writing them to BigQuery. What's the simplest managed option?
+
+A) Write a Cloud Function for each message
+B) Use a Dataflow pipeline (or a Google-provided Pub/Sub → BigQuery template with a UDF)
+C) Store messages in Cloud Storage and run a scheduled BigQuery query
+D) Use Bigtable as a buffer
+
+Q5. Your team wants to query a 500 GB Parquet file sitting in Cloud Storage occasionally — maybe once a week — without paying to load it into BigQuery. What should they do?
+
+A) Create a BigQuery external table / BigLake table over the Cloud Storage location
+B) Use bq load to import it once
+C) Convert it to CSV first
+D) Move it to Bigtable
+
+Q6. An application writes transactions to Cloud SQL (PostgreSQL). The analytics team needs near-real-time copies of those rows in BigQuery. Which service is purpose-built for this?
+
+A) Dataflow with a JDBC source
+B) BigQuery Data Transfer Service
+C) Datastream
+D) Pub/Sub with a custom connector
+
+Q7. Which of the following is NOT a valid file format for a BigQuery batch load from Cloud Storage?
+
+A) Avro
+B) Parquet
+C) XML
+D) ORC
+
+Q8. You need to schedule a daily pipeline that: (1) waits for a file to land in Cloud Storage, (2) runs a Dataflow transformation, (3) loads into BigQuery, and (4) sends a notification. What orchestrates this best?
+
+A) Cloud Scheduler alone
+B) Cloud Composer (managed Airflow) or Workflows
+C) A BigQuery scheduled query
+D) Pub/Sub with ordered delivery
+
+Q9. A team wants exactly-once semantics and lower cost when streaming into BigQuery. Which API should they use?
+
+A) The legacy tabledata.insertAll streaming API
+B) The BigQuery Storage Write API
+C) Batch loads via bq load
+D) Federated queries
+
+Q10. Raw log files in Cloud Storage are kept for 7 years for compliance, but only queried in the first 30 days. How do you minimize storage cost?
+
+A) Store everything in Standard storage class forever
+B) Delete files after 30 days
+C) Use a lifecycle rule to transition objects to Nearline (after 30 days), then Coldline, then Archive
+D) Load everything into BigQuery and delete the files
