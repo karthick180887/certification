@@ -1,0 +1,303 @@
+Domain 1: Data Preparation & Ingestion
+Loading data into GCP, batch vs. streaming, basic ETL/ELT, Pub/Sub, Dataflow, Dataproc, BigQuery loads, Cloud Storage.
+
+Q1. A retailer drops a 200 GB CSV nightly at 2 AM and needs it queryable in BigQuery by 3 AM. Most cost-effective?
+A) Stream rows via Storage Write API
+B) BigQuery batch load job from GCS
+C) Dataproc Spark job
+D) Datastream CDC
+Answer: B. Batch loads from GCS are free and easily meet the SLA; streaming costs money unnecessarily.
+Q2. Which Cloud Storage class is cheapest for data accessed less than once a year?
+A) Standard
+B) Nearline
+C) Coldline
+D) Archive
+Answer: D. Archive storage has the lowest storage cost, intended for data accessed less than once per year.
+Q3. Minimum storage duration for Nearline storage class?
+A) 0 days
+B) 30 days
+C) 90 days
+D) 365 days
+Answer: B. Nearline has a 30-day minimum storage duration; deleting earlier still bills for 30 days.
+Q4. Minimum storage duration for Coldline storage class?
+A) 30 days
+B) 60 days
+C) 90 days
+D) 365 days
+Answer: C. Coldline minimum duration is 90 days.
+Q5. Minimum storage duration for Archive storage class?
+A) 90 days
+B) 180 days
+C) 365 days
+D) 730 days
+Answer: C. Archive minimum storage duration is 365 days.
+Q6. What event triggers a Pub/Sub notification from Cloud Storage when a new file lands?
+A) OBJECT_ARCHIVE
+B) OBJECT_FINALIZE
+C) OBJECT_METADATA_UPDATE
+D) OBJECT_DELETE
+Answer: B. OBJECT_FINALIZE fires when a new object is successfully created (upload complete).
+Q7. Which GCS feature auto-transitions objects between storage classes?
+A) Retention policies
+B) Object lifecycle rules
+C) Object versioning
+D) Uniform bucket-level access
+Answer: B. Lifecycle rules transition or delete objects based on age or other conditions.
+Q8. To prevent accidental deletion of regulatory data in GCS, you should use:
+A) IAM deny policy only
+B) Object versioning
+C) Retention policy with bucket lock
+D) Signed URLs
+Answer: C. A retention policy with bucket lock prevents deletion or modification until the retention period elapses and cannot be reduced.
+Q9. Which bucket location type offers the highest availability across regions?
+A) Region
+B) Dual-region
+C) Multi-region
+D) Zone
+Answer: C. Multi-region buckets replicate across a large geographic area, offering the highest geo-redundancy.
+Q10. Best format for loading large analytical data into BigQuery from GCS to minimize cost and time?
+A) CSV
+B) JSON
+C) Avro or Parquet
+D) XML
+Answer: C. Columnar/compressed formats like Parquet and Avro load faster and at lower cost than CSV/JSON.
+Q11. Which format is NOT supported by BigQuery batch load?
+A) Avro
+B) Parquet
+C) ORC
+D) XML
+Answer: D. BigQuery load supports CSV, JSON (NDJSON), Avro, Parquet, ORC, Firestore/Datastore exports — not XML.
+Q12. A bucket contains PII. Which should you enable to discover sensitive data?
+A) Cloud DLP inspection on the bucket
+B) Bucket lock
+C) VPC-SC only
+D) Signed URLs
+Answer: A. Cloud DLP (now part of Sensitive Data Protection) can inspect GCS buckets for sensitive content.
+Q13. Which feature lets you version objects so overwrites don't lose prior data?
+A) Retention lock
+B) Object versioning
+C) Soft delete
+D) Turbo replication
+Answer: B. Object versioning retains noncurrent object generations when overwritten or deleted.
+Q14. Which GCS feature keeps deleted objects recoverable for a configurable period?
+A) Versioning
+B) Soft delete
+C) Retention policy
+D) Bucket lock
+Answer: B. Soft delete retains deleted objects for a configurable default period, allowing recovery.
+Q15. You need millisecond replication between two regions for active-active workloads. Which feature?
+A) Standard dual-region
+B) Turbo replication on dual-region buckets
+C) Multi-region
+D) Transfer Service
+Answer: B. Turbo replication on dual-region buckets offers a 15-minute RPO target — fastest cross-region replication.
+Q16. The Storage Transfer Service is most appropriate for:
+A) Streaming events
+B) Bulk transfers from S3, Azure Blob, or on-prem to GCS
+C) CDC from databases
+D) Loading into BigQuery directly
+Answer: B. Storage Transfer Service moves large volumes from other clouds or on-prem into GCS on a schedule.
+Q17. Which is true about Requester Pays buckets?
+A) Owner pays egress
+B) Requester pays egress and operations
+C) Data is free to access
+D) Only works in multi-region
+Answer: B. With Requester Pays enabled, the requester's project is charged for access and egress.
+Q18. Uniform bucket-level access:
+A) Allows object-level ACLs
+B) Disables object ACLs in favor of IAM only
+C) Replaces encryption
+D) Forces public access
+Answer: B. Uniform access disables per-object ACLs so permissions are managed uniformly via IAM.
+Q19. You want clients to upload to GCS without credentials. Use:
+A) Signed URLs
+B) Public bucket
+C) Default credentials
+D) gsutil cp
+Answer: A. Signed URLs grant time-limited access to upload/download without exposing credentials.
+Q20. Customer-managed encryption keys in GCS are provided via:
+A) Cloud KMS
+B) Secret Manager
+C) Cloud HSM only
+D) Cloud Identity
+Answer: A. CMEK uses Cloud KMS keys to encrypt GCS objects; GCS uses Google-managed keys by default.
+Q21. Best way to move a petabyte from on-prem to GCS over limited bandwidth?
+A) gsutil cp
+B) Storage Transfer Appliance
+C) Datastream
+D) BigQuery Transfer Service
+Answer: B. Transfer Appliance is a physical device Google ships for offline bulk transfer at PB scale.
+Q22. Which header/metadata lets you restrict downloads to specific referrers?
+A) CORS
+B) Lifecycle
+C) Cache-Control
+D) Referer restrictions via bucket policies
+Answer: D. You can constrain access based on referer via IAM conditions or bucket policies.
+Q23. Autoclass in Cloud Storage:
+A) Automatically transitions objects based on access patterns
+B) Auto-deletes old files
+C) Auto-renames objects
+D) Auto-encrypts with CMEK
+Answer: A. Autoclass moves objects among storage classes based on their access pattern, optimizing cost.
+Q24. Which GCS feature allows resumable uploads for large objects?
+A) Parallel composite uploads
+B) Resumable upload protocol
+C) Signed POST policy
+D) Multipart uploads
+Answer: B. GCS supports a resumable upload protocol for large files that may experience interruption.
+Q25. Minimum duration billing for Standard storage class?
+A) 0 days
+B) 30 days
+C) 60 days
+D) 90 days
+Answer: A. Standard has no minimum storage duration; you are billed only for time stored.
+Q26. A device publishes 50k events/sec needing sub-second latency into BigQuery. Pick:
+A) GCS → batch load
+B) Pub/Sub → Dataflow → BigQuery Storage Write API
+C) Cloud SQL → federated query
+D) Dataproc only
+Answer: B. Pub/Sub → Dataflow streaming → BigQuery via Storage Write API is the canonical pattern.
+Q27. Pub/Sub delivery semantics default to:
+A) At-most-once
+B) At-least-once
+C) Exactly-once always
+D) Ordered always
+Answer: B. Pub/Sub is at-least-once by default; exactly-once and ordering are opt-in features.
+Q28. To preserve message ordering in Pub/Sub you must:
+A) Use a single publisher
+B) Enable ordering and set an ordering key
+C) Use topic schemas
+D) Use BigQuery subscriptions
+Answer: B. Enable message ordering and attach the same ordering key to related messages.
+Q29. Which subscription type lets Pub/Sub deliver messages to BigQuery directly without Dataflow?
+A) Pull subscription
+B) Push subscription
+C) BigQuery subscription
+D) Cloud Storage subscription
+Answer: C. BigQuery subscriptions write Pub/Sub messages directly to a BigQuery table.
+Q30. Which subscription type writes messages as files in GCS?
+A) Push
+B) Pull
+C) BigQuery subscription
+D) Cloud Storage subscription
+Answer: D. Cloud Storage subscriptions batch messages into files in a GCS bucket.
+Q31. Default maximum retention for an acked message in Pub/Sub?
+A) 0 (deleted immediately)
+B) 7 days if retention enabled
+C) 30 days always
+D) 1 year
+Answer: B. Acked messages are deleted immediately unless topic/subscription retention is enabled (up to 7 days).
+Q32. Max message size for Pub/Sub?
+A) 1 KB
+B) 10 MB
+C) 64 MB
+D) 1 GB
+Answer: B. Pub/Sub enforces a 10 MB maximum message size.
+Q33. Which feature replays old messages to a subscription?
+A) Dead-letter topic
+B) Seek to timestamp or snapshot
+C) Ordering key
+D) Filter expression
+Answer: B. Seek lets a subscription replay messages by timestamp or to a snapshot point.
+Q34. Dead-letter topics in Pub/Sub are used for:
+A) Messages older than 7 days
+B) Messages that exceed max delivery attempts
+C) All acked messages
+D) Ordered messages
+Answer: B. After N delivery attempts, messages are forwarded to the dead-letter topic for manual inspection.
+Q35. To filter which messages a subscription receives by attribute, use:
+A) Topic schema
+B) Filter expression on subscription
+C) Push endpoint
+D) IAM role
+Answer: B. Pub/Sub subscription filters evaluate message attributes so only matching messages are delivered.
+Q36. Pub/Sub Lite differs from Pub/Sub because:
+A) It is globally distributed
+B) It is zonal/regional and you provision capacity for lower cost
+C) It offers exactly-once only
+D) It only supports push
+Answer: B. Pub/Sub Lite requires you to provision throughput capacity; it's zonal/regional and cheaper at predictable scale.
+Q37. Which publisher tool optimizes throughput and cost?
+A) Message batching
+B) Using push subscriptions
+C) Ordering keys
+D) Dead-letter topics
+Answer: A. Client libraries batch messages to amortize per-message overhead and reduce cost.
+Q38. A schema in Pub/Sub enforces:
+A) Subscriber IAM
+B) Message structure (Avro/Protobuf)
+C) Ordering
+D) Retention
+Answer: B. Pub/Sub schemas validate messages conform to Avro or Protocol Buffers structure.
+Q39. Which best describes Pub/Sub exactly-once delivery?
+A) Works globally by default
+B) Enabled per subscription within a region
+C) Same as ordering
+D) Not possible
+Answer: B. Exactly-once delivery is opt-in per subscription and operates within a single region.
+Q40. Which Pub/Sub feature forwards unacknowledged messages after a delay?
+A) Ack deadline extension
+B) Retry policy with exponential backoff
+C) Dead-letter
+D) Filter
+Answer: B. Retry policies with exponential backoff re-deliver messages after a wait before escalating to dead-letter.
+Q41. A subscriber processing is slow; messages are redelivered. Fix:
+A) Increase ack deadline or extend it programmatically
+B) Delete subscription
+C) Enable ordering
+D) Use Pub/Sub Lite
+Answer: A. Increasing the ack deadline (or extending it in-flight) prevents premature redelivery.
+Q42. Which delivery type requires the endpoint to be publicly reachable?
+A) Pull
+B) Push (to HTTPS endpoint)
+C) BigQuery subscription
+D) GCS subscription
+Answer: B. Push subscriptions POST to an HTTPS endpoint that must be reachable and return 2xx.
+Q43. Which is NOT a valid Pub/Sub push target?
+A) Cloud Run
+B) Cloud Functions
+C) App Engine
+D) BigQuery table directly
+Answer: D. Push targets are HTTPS endpoints; writing to BigQuery uses the BigQuery subscription, not push.
+Q44. How do you replay messages from two hours ago to a subscription?
+A) Snapshot before then + seek
+B) Delete and recreate subscription
+C) Increase retention only
+D) Use ordering key
+Answer: A. Create a snapshot earlier, or enable retention and seek to a timestamp within the window.
+Q45. For high-throughput ingest with predictable cost, prefer:
+A) Pub/Sub
+B) Pub/Sub Lite
+C) Kafka on Compute Engine
+D) Cloud Tasks
+Answer: B. Pub/Sub Lite offers lower per-GB cost when you can provision capacity and don't need global distribution.
+Q46. Which metric indicates a subscriber can't keep up?
+A) Oldest unacked message age
+B) Publish request count
+C) Topic bytes published
+D) Ack latency
+Answer: A. Growing oldest unacked message age signals subscribers are falling behind.
+Q47. Which client-side setting increases parallel pull throughput?
+A) StreamingPull with flow control and multiple threads
+B) Higher ack deadline alone
+C) Ordering key
+D) Dead-letter
+Answer: A. StreamingPull with tuned flow control and more workers parallelizes message processing.
+Q48. Message attributes in Pub/Sub are best used for:
+A) Large payloads
+B) Metadata keys used by filters
+C) Encryption keys
+D) Ordering keys only
+Answer: B. Attributes are small key/value pairs ideal for filtering and routing, not bulk data.
+Q49. Max payload + attributes total for a Pub/Sub message?
+A) 1 MB
+B) 10 MB
+C) 64 MB
+D) No limit
+Answer: B. The combined per-message size limit is 10 MB.
+Q50. What happens if a push endpoint returns 5xx repeatedly?
+A) Message is acked
+B) Pub/Sub retries per policy, eventually dead-letters
+C) Message is dropped immediately
+D) Subscription is paused
+Answer: B. Non-2xx responses cause retry per policy; exceeding attempts forwards to dead-letter.
