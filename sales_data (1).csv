@@ -1,0 +1,51 @@
+order_id,customer_id,customer_name,product_id,product_name,category,quantity,unit_price,discount,order_date,order_time,city,state,country,payment_method,status
+1001,C001,Ravi Kumar,P101,Laptop Pro 15,Electronics,1,75000.00,5.0,2024-01-15,10:23:45,Bengaluru,Karnataka,India,CreditCard,Delivered
+1002,C002,Priya Sharma,P102,Wireless Mouse,Electronics,2,899.00,0.0,2024-01-15,11:05:12,Mumbai,Maharashtra,India,UPI,Delivered
+1003,C003,Amit Patel,P103,Office Chair,Furniture,1,12500.00,10.0,2024-01-16,09:45:30,Ahmedabad,Gujarat,India,DebitCard,Delivered
+1004,C001,Ravi Kumar,P104,USB Cable,Electronics,3,299.00,0.0,2024-01-16,14:20:18,Bengaluru,Karnataka,India,CreditCard,Delivered
+1005,C004,Sneha Reddy,P105,Smartphone X12,Electronics,1,45000.00,8.0,2024-01-17,16:55:00,Hyderabad,Telangana,India,UPI,Delivered
+1006,C005,Vikram Singh,P106,Running Shoes,Apparel,2,3500.00,15.0,2024-01-17,12:30:45,Delhi,Delhi,India,COD,Delivered
+1007,C002,Priya Sharma,P107,Bluetooth Speaker,Electronics,1,2999.00,5.0,2024-01-18,18:10:22,Mumbai,Maharashtra,India,UPI,Delivered
+1008,C006,Anjali Nair,P108,Cotton Saree,Apparel,1,2500.00,0.0,2024-01-18,11:45:33,Kochi,Kerala,India,CreditCard,Delivered
+1009,C007,Rohan Das,P109,Gaming Keyboard,Electronics,1,4500.00,12.0,2024-01-19,15:20:10,Kolkata,WestBengal,India,DebitCard,Cancelled
+1010,C003,Amit Patel,P110,Dining Table,Furniture,1,28000.00,5.0,2024-01-19,10:05:50,Ahmedabad,Gujarat,India,CreditCard,Delivered
+1011,C008,Meera Iyer,P101,Laptop Pro 15,Electronics,1,75000.00,3.0,2024-01-20,13:15:25,Chennai,TamilNadu,India,UPI,Delivered
+1012,C004,Sneha Reddy,P111,Yoga Mat,Apparel,2,1200.00,0.0,2024-01-20,08:50:15,Hyderabad,Telangana,India,UPI,Returned
+1013,C009,Karan Mehta,P112,Coffee Maker,Appliances,1,8500.00,10.0,2024-01-21,17:40:00,Pune,Maharashtra,India,CreditCard,Delivered
+1014,C005,Vikram Singh,P113,T-Shirt Pack,Apparel,3,1500.00,20.0,2024-01-21,14:25:48,Delhi,Delhi,India,COD,Delivered
+1015,C010,Divya Menon,P114,Air Fryer,Appliances,1,6999.00,8.0,2024-01-22,11:30:00,Thiruvananthapuram,Kerala,India,DebitCard,Delivered
+1016,C001,Ravi Kumar,P115,Monitor 27inch,Electronics,1,18500.00,5.0,2024-01-22,16:20:35,Bengaluru,Karnataka,India,CreditCard,Delivered
+1017,C011,Arjun Kapoor,P102,Wireless Mouse,Electronics,1,899.00,0.0,2024-01-23,12:00:12,Jaipur,Rajasthan,India,UPI,Delivered
+1018,C006,Anjali Nair,P116,Kurta Set,Apparel,2,1800.00,10.0,2024-01-23,09:15:45,Kochi,Kerala,India,CreditCard,Cancelled
+1019,C012,Suresh Gupta,P117,Refrigerator,Appliances,1,42000.00,7.0,2024-01-24,18:45:22,Lucknow,UttarPradesh,India,CreditCard,Delivered
+1020,C007,Rohan Das,P118,Headphones,Electronics,1,3200.00,15.0,2024-01-24,13:55:10,Kolkata,WestBengal,India,UPI,Delivered
+1021,C013,Neha Agarwal,P119,Study Lamp,Furniture,2,1500.00,0.0,2024-01-25,10:40:30,Indore,MadhyaPradesh,India,DebitCard,Delivered
+1022,C008,Meera Iyer,P120,Smartwatch,Electronics,1,15000.00,10.0,2024-01-25,15:10:00,Chennai,TamilNadu,India,CreditCard,Delivered
+1023,C014,Rajesh Khanna,P121,Microwave,Appliances,1,12000.00,5.0,2024-01-26,11:25:18,Chandigarh,Punjab,India,UPI,Delivered
+1024,C009,Karan Mehta,P122,Bookshelf,Furniture,1,8500.00,0.0,2024-01-26,14:50:40,Pune,Maharashtra,India,CreditCard,Delivered
+1025,C015,Pooja Verma,P123,Washing Machine,Appliances,1,32000.00,8.0,2024-01-27,09:30:55,Bhopal,MadhyaPradesh,India,DebitCard,Delivered
+1026,C010,Divya Menon,P124,Jeans,Apparel,2,2200.00,10.0,2024-01-27,16:45:20,Thiruvananthapuram,Kerala,India,UPI,Returned
+1027,C002,Priya Sharma,P125,Tablet Mini,Electronics,1,22000.00,5.0,2024-01-28,12:15:33,Mumbai,Maharashtra,India,CreditCard,Delivered
+1028,C016,Deepak Joshi,P126,Sofa Set,Furniture,1,45000.00,12.0,2024-01-28,17:00:10,Nagpur,Maharashtra,India,CreditCard,Delivered
+1029,C011,Arjun Kapoor,P127,Formal Shirt,Apparel,3,1800.00,0.0,2024-01-29,10:20:45,Jaipur,Rajasthan,India,UPI,Delivered
+1030,C017,Lakshmi Rao,P128,Induction Cooktop,Appliances,1,3500.00,10.0,2024-01-29,13:40:00,Visakhapatnam,AndhraPradesh,India,DebitCard,Delivered
+1031,C003,Amit Patel,P129,Power Bank,Electronics,2,1500.00,0.0,2024-01-30,11:55:12,Ahmedabad,Gujarat,India,UPI,Delivered
+1032,C018,Sanjay Pillai,P130,Backpack,Apparel,1,2500.00,5.0,2024-01-30,15:30:28,Kochi,Kerala,India,CreditCard,Delivered
+1033,C012,Suresh Gupta,P131,Blender,Appliances,1,2800.00,0.0,2024-01-31,09:10:50,Lucknow,UttarPradesh,India,COD,Delivered
+1034,C019,Tanvi Desai,P132,Desk Organizer,Furniture,3,800.00,10.0,2024-01-31,14:25:15,Surat,Gujarat,India,UPI,Delivered
+1035,C013,Neha Agarwal,P133,Ear Buds,Electronics,1,4999.00,15.0,2024-02-01,12:40:00,Indore,MadhyaPradesh,India,CreditCard,Delivered
+1036,C020,Harish Menon,P134,Water Bottle,Apparel,4,500.00,0.0,2024-02-01,10:15:30,Mangalore,Karnataka,India,UPI,Delivered
+1037,C014,Rajesh Khanna,P135,Rice Cooker,Appliances,1,4200.00,8.0,2024-02-02,16:05:45,Chandigarh,Punjab,India,DebitCard,Delivered
+1038,C004,Sneha Reddy,P136,Printer,Electronics,1,12500.00,5.0,2024-02-02,11:35:22,Hyderabad,Telangana,India,CreditCard,Delivered
+1039,C015,Pooja Verma,P137,Bean Bag,Furniture,1,3500.00,0.0,2024-02-03,13:50:08,Bhopal,MadhyaPradesh,India,UPI,Cancelled
+1040,C021,Vinod Kumar,P138,Electric Kettle,Appliances,2,1500.00,10.0,2024-02-03,08:25:40,Patna,Bihar,India,COD,Delivered
+1041,C005,Vikram Singh,P139,Webcam,Electronics,1,2999.00,5.0,2024-02-04,17:20:18,Delhi,Delhi,India,CreditCard,Delivered
+1042,C016,Deepak Joshi,P140,Winter Jacket,Apparel,1,4500.00,15.0,2024-02-04,14:40:55,Nagpur,Maharashtra,India,DebitCard,Delivered
+1043,C022,Geeta Pandey,P141,Dishwasher,Appliances,1,38000.00,10.0,2024-02-05,10:05:30,Varanasi,UttarPradesh,India,CreditCard,Delivered
+1044,C006,Anjali Nair,P142,Study Chair,Furniture,1,5500.00,5.0,2024-02-05,15:15:00,Kochi,Kerala,India,UPI,Delivered
+1045,C017,Lakshmi Rao,P143,External HDD,Electronics,1,5500.00,0.0,2024-02-06,12:30:25,Visakhapatnam,AndhraPradesh,India,DebitCard,Delivered
+1046,C023,Nikhil Shah,P144,Formal Shoes,Apparel,1,3200.00,10.0,2024-02-06,09:55:10,Rajkot,Gujarat,India,CreditCard,Delivered
+1047,C007,Rohan Das,P145,Geyser,Appliances,1,9500.00,8.0,2024-02-07,11:45:38,Kolkata,WestBengal,India,UPI,Delivered
+1048,C018,Sanjay Pillai,P146,Coffee Table,Furniture,1,6500.00,0.0,2024-02-07,16:20:50,Kochi,Kerala,India,CreditCard,Delivered
+1049,C024,Aisha Khan,P147,Fitness Band,Electronics,1,2500.00,12.0,2024-02-08,13:10:15,Srinagar,JammuKashmir,India,UPI,Delivered
+1050,C008,Meera Iyer,P148,Wall Clock,Furniture,2,1200.00,5.0,2024-02-08,10:35:42,Chennai,TamilNadu,India,DebitCard,Delivered
